@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="about-hero d-flex align-items-center text-white text-center">
+  <div class="container">
+    <h1 class="fw-bold">About Study Lounge</h1>
+    <p class="lead mt-3">
+      A peaceful, modern & distraction-free study environment.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<section class="py-5">
+  <div class="container">
+
+    <!-- Row 1 -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h2 class="fw-bold mb-3">Who We Are</h2>
+        <p class="text-muted">
+          Study Lounge is a dedicated study space designed for students,
+          freelancers and competitive exam aspirants. Our focus is to provide
+          a calm and disciplined environment.
+        </p>
+        <p class="text-muted">
+          We believe a focused space leads to better productivity and success.
+        </p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="{{ url_for('static', filename='images/bg.jpg') }}"
+             class="img-fluid rounded shadow"
+             alt="Study Lounge">
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <h2 class="fw-bold mb-3">Our Environment</h2>
+        <ul class="list-unstyled text-muted">
+          <li>✔ Silent & peaceful atmosphere</li>
+          <li>✔ Dedicated study tables</li>
+          <li>✔ Fully air-conditioned</li>
+          <li>✔ Clean & secure space</li>
+          <li>✔ Monthly subscriptions</li>
+        </ul>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="{{ url_for('static', filename='images/bg.jpg') }}"
+             class="img-fluid rounded shadow"
+             alt="Study Area">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.about-hero {
+  min-height: 50vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("{{ url_for('static', filename='images/bg.jpg') }}");
+  background-size: cover;
+  background-position: center;
+}
+</style>
+{% endblock %}

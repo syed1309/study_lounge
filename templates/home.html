@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="home-hero d-flex align-items-center text-white">
+  <div class="container text-center">
+    <h1 class="fw-bold display-5">A Quiet Place to Focus & Grow</h1>
+    <p class="lead mt-3">
+      Study Lounge provides a disciplined, peaceful and modern study environment
+      for students and professionals.
+    </p>
+    <a href="{{ url_for('about') }}" class="btn btn-light mt-3 px-4">
+      Learn More
+    </a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Why Study Lounge?</h2>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-ear-fill display-4 text-primary"></i>
+          <h5 class="mt-3">Silent Environment</h5>
+          <p class="text-muted">Distraction-free space for deep focus.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-person-workspace display-4 text-success"></i>
+          <h5 class="mt-3">Dedicated Seating</h5>
+          <p class="text-muted">Personal table for every student.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm p-4">
+          <i class="bi bi-clock-fill display-4 text-danger"></i>
+          <h5 class="mt-3">Monthly Plans</h5>
+          <p class="text-muted">Affordable & flexible subscriptions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.home-hero {
+  min-height: 70vh;
+  background: linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+              url('{{ url_for("static", filename="images/bg.jpg") }}');
+  background-size: cover;
+  background-position: center;
+}
+</style>
+{% endblock %}

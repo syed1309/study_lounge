@@ -1,0 +1,72 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<h3 class="mb-4">Edit Student</h3>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mb-3 text-center">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post" enctype="multipart/form-data">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Name</label>
+      <input type="text" name="name" value="{{ form_data.name }}" class="form-control" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label>Phone</label>
+      <input type="text" name="phone" value="{{ form_data.phone }}" class="form-control">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Email</label>
+      <input type="email" name="email" value="{{ form_data.email }}" class="form-control">
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label>Gender</label>
+      <select name="gender" class="form-control" required>
+        <option value="Male" {% if form_data.gender=='Male' %}selected{% endif %}>Male</option>
+        <option value="Female" {% if form_data.gender=='Female' %}selected{% endif %}>Female</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label>Table No</label>
+      <input type="number" name="table_no" value="{{ form_data.table_no }}" class="form-control" required>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label>Fee</label>
+      <input type="number" name="fee" value="{{ form_data.fee }}" class="form-control" required>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label>Subscription (Months)</label>
+      <input type="number" name="subscription_months" value="{{ form_data.subscription_months }}" min="1" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label>Photo</label>
+    <input type="file" name="photo" class="form-control">
+    {% if student.photo %}
+      <img src="{{ url_for('static', filename='images/' ~ student.photo) }}" width="80" class="mt-2 rounded">
+    {% endif %}
+  </div>
+
+  <button class="btn btn-dark">Update Student</button>
+</form>
+{% endblock %}

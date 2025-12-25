@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+
+  <style>
+    /* Navbar styling SAME AS PUBLIC */
+    .navbar {
+      min-height: 80px;
+      background: linear-gradient(90deg, #1f2933, #111827);
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar .nav-link {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .navbar .nav-link:hover {
+      color: #ffffff;
+    }
+
+    .navbar .nav-link.active {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom: 2px solid #38bdf8;
+    }
+
+    /* Spacer to prevent content hiding behind navbar */
+    .navbar-spacer {
+      height: 80px;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+    <div class="container-fluid px-4">
+
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold fs-4" href="{{ url_for('dashboard') }}">
+        <i class="bi bi-book-half me-1"></i> Study Lounge Admin
+      </a>
+
+      <!-- Toggler for mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" id="adminNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint=='students' %}active{% endif %}" href="{{ url_for('students') }}">View Students</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint=='add_student' %}active{% endif %}" href="{{ url_for('add_student') }}">Add Student</a>
+          </li>
+
+          <!-- ✅ Messages link -->
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint=='admin_messages' %}active{% endif %}" href="{{ url_for('admin_messages') }}">Messages</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacer -->
+  <div class="navbar-spacer"></div>
+
+  <!-- Main Content -->
+  <main class="flex-fill container my-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <p class="mb-0">© 2025 Study Lounge. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

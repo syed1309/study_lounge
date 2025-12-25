@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand fw-bold fs-4" href="{{ url_for('home') }}">
+      <i class="bi bi-book-half me-1"></i> Study Lounge
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+        <li class="nav-item">
+          <a class="nav-link px-3 {% if request.endpoint=='home' %}active{% endif %}"
+             href="{{ url_for('home') }}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3 {% if request.endpoint=='about' %}active{% endif %}"
+             href="{{ url_for('about') }}">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3 {% if request.endpoint=='services' %}active{% endif %}"
+             href="{{ url_for('services') }}">Services</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link px-3 {% if request.endpoint=='contact' %}active{% endif %}"
+             href="{{ url_for('contact') }}">Contact</a>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-outline-light px-4 py-2"
+             href="{{ url_for('login') }}">
+            Admin Login
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

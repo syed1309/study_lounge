@@ -1,0 +1,146 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<h3 class="mb-4 text-center">Admin Dashboard</h3>
+
+<div class="row g-4">
+
+  <!-- Total Seats -->
+  <div class="col-md-3 col-sm-6">
+    <div class="card dashboard-card text-center bg-gradient-primary p-3">
+      <div class="card-body">
+        <i class="bi bi-house-door-fill display-4"></i>
+        <h5 class="mt-2">Total Seats</h5>
+        <p class="h3">{{ total_seats or 0 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Occupied -->
+  <div class="col-md-3 col-sm-6">
+    <a href="{{ url_for('students') }}?filter=occupied" style="text-decoration:none;">
+      <div class="card dashboard-card text-center bg-gradient-success p-3">
+        <div class="card-body">
+          <i class="bi bi-people-fill display-4"></i>
+          <h5 class="mt-2">Occupied</h5>
+          <p class="h3">{{ occupied or 0 }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Vacant -->
+  <div class="col-md-3 col-sm-6">
+    <a href="{{ url_for('students') }}?filter=vacant" style="text-decoration:none;">
+      <div class="card dashboard-card text-center bg-gradient-warning p-3">
+        <div class="card-body">
+          <i class="bi bi-door-open-fill display-4"></i>
+          <h5 class="mt-2">Vacant</h5>
+          <p class="h3">{{ vacant or 0 }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Male / Female -->
+  <div class="col-md-3 col-sm-6">
+    <a href="{{ url_for('students') }}?filter=gender" style="text-decoration:none;">
+      <div class="card dashboard-card text-center bg-gradient-info p-3">
+        <div class="card-body">
+          <i class="bi bi-gender-ambiguous display-4"></i>
+          <h5 class="mt-2">Male / Female</h5>
+          <p class="h4">{{ male_count or 0 }} / {{ female_count or 0 }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Active Subscriptions -->
+  <div class="col-md-6 col-sm-6">
+    <a href="{{ url_for('students') }}?filter=active" style="text-decoration:none;">
+      <div class="card dashboard-card text-center bg-gradient-success p-3">
+        <div class="card-body">
+          <i class="bi bi-check-circle-fill display-4"></i>
+          <h5 class="mt-2">Active Subscriptions</h5>
+          <p class="h3">{{ active_subscriptions or 0 }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Expiring This Month -->
+  <div class="col-md-6 col-sm-6">
+    <a href="{{ url_for('expiring_students') }}" style="text-decoration:none;">
+      <div class="card dashboard-card text-center bg-gradient-danger p-3">
+        <div class="card-body">
+          <i class="bi bi-exclamation-circle-fill display-4"></i>
+          <h5 class="mt-2">Expiring This Month</h5>
+          <p class="h3">{{ expiring_subscriptions or 0 }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Income per month -->
+  <div class="col-12">
+    <div class="card shadow-sm p-3">
+      <div class="card-body">
+        <h5 class="mb-3 text-center">Income (Monthly-wise)</h5>
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered text-center">
+            <thead class="table-dark">
+              <tr>
+                {% for m in range(1,13) %}
+                  <th>{{ m }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {% for m in range(1,13) %}
+                  <td>₹{{ income_per_month[m] or 0 }}</td>
+                {% endfor %}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Gradient backgrounds */
+.bg-gradient-primary { background: linear-gradient(135deg, #667eea, #764ba2) !important; }
+.bg-gradient-success { background: linear-gradient(135deg, #43e97b, #38f9d7) !important; }
+.bg-gradient-warning { background: linear-gradient(135deg, #f7971e, #ffd200) !important; }
+.bg-gradient-info { background: linear-gradient(135deg, #17ead9, #6078ea) !important; }
+.bg-gradient-danger { background: linear-gradient(135deg, #f953c6, #b91d73) !important; }
+
+/* Card hover effects */
+.dashboard-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border-radius: 0.75rem;
+  color: white !important;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.dashboard-card i {
+  color: white !important;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+</style>
+{% endblock %}

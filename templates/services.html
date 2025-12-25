@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted mt-2">
+        Everything you need for a focused and productive study environment.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="row g-4">
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-person-workspace"></i>
+          <h5 class="mt-3">Dedicated Seating</h5>
+          <p>Personal table and chair for every student.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-volume-mute"></i>
+          <h5 class="mt-3">Silent Zone</h5>
+          <p>Strict silence for deep concentration.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-snow"></i>
+          <h5 class="mt-3">Air Conditioned</h5>
+          <p>Comfortable AC environment all year.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-lightning-charge"></i>
+          <h5 class="mt-3">Power Backup</h5>
+          <p>Uninterrupted study with backup power.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-calendar-check"></i>
+          <h5 class="mt-3">Monthly Plans</h5>
+          <p>Flexible subscriptions as per your needs.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-camera-video"></i>
+          <h5 class="mt-3">CCTV Security</h5>
+          <p>Safe and secure study environment.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-brush"></i>
+          <h5 class="mt-3">Clean & Hygienic</h5>
+          <p>Daily cleaning and hygiene maintained.</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="service-card text-center p-4 h-100">
+          <i class="bi bi-person-badge"></i>
+          <h5 class="mt-3">Admin Support</h5>
+          <p>Proper management & student support.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.service-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.service-card i {
+  font-size: 2.5rem;
+  color: #0d6efd;
+}
+
+.service-card h5 {
+  font-weight: 600;
+}
+
+.service-card p {
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+</style>
+{% endblock %}
